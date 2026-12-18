@@ -1,0 +1,1 @@
+Fuel Fitness Tracker. Enable GitHub Pages from main / root. Open the HTTPS URL in Safari and use Share > Add to Home Screen. Allow camera access. Food lookup uses Open Food Facts and requires internet. Personal records are stored locally in the browser; export regular backups.
