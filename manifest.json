@@ -1,1 +1,1 @@
-{"name":"Appitite — Food & Fitness Tracker","short_name":"Appitite","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#faf3fa","theme_color":"#733b91","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Appitite — Food & Fitness Tracker","short_name":"Appitite","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#faf3fa","theme_color":"#733b91","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],"orientation":"portrait"}
