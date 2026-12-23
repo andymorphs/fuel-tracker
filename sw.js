@@ -1,10 +1,11 @@
-const CACHE='fuel-v118';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon.svg','./manifest.json?v=68','./icon.svg?v=40','./wordmark.png?v=1','./app-icon-180.png?v=1','./app-icon-192.png?v=1','./app-icon-512.png?v=1'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fuel-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',event=>{
+const CACHE='fuel-v119';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon.svg','./manifest.json?v=68','./icon.svg?v=40','./wordmark.png?v=1','./privacy.html?v=118','./app-icon-180.png?v=1','./app-icon-192.png?v=1','./app-icon-512.png?v=1'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('fuel-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url),scope=new URL(self.registration.scope);
  if(req.method!=='GET'||url.origin!==scope.origin)return;
+ const privacyPage=url.pathname===new URL('privacy.html',scope).pathname;
  const appNavigation=req.mode==='navigate'&&(url.pathname===scope.pathname||url.pathname===new URL('index.html',scope).pathname);
  event.respondWith((async()=>{
   try{
-   const response=await fetch(req,appNavigation?{cache:'no-cache'}:undefined);
+   const response=await fetch(req,(appNavigation||privacyPage)?{cache:'no-cache'}:undefined);
    if(appNavigation&&response.ok&&response.headers.get('content-type')?.includes('text/html')){
     try{
      const cache=await caches.open(CACHE);
